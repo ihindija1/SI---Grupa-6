@@ -46,21 +46,25 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # Pokreće migracije pa tek onda aplikaciju
-    command: >
-      sh -c "npx prisma migrate deploy && node src/app.js"
-
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000)).then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
   # ── Frontend (Vite build → Nginx) ─────────────────────────────────────────────
   frontend:
     build:
-      context: ./frontend                       # Projekat/ root (treba nginx/nginx.conf)
+      context: ./frontend
       dockerfile: Dockerfile
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/templates/default.conf.template:ro
     environment:
       - PORT=80
     ports:
       - "80:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
   # ── AI Service (Python / FastAPI) ─────────────────────────────────────────────
   ai-service:

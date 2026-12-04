@@ -99,6 +99,10 @@ The default local endpoints are:
 
 ## Local development
 
+### Hosted demo
+
+Build from the `Projekat` directory using its root `Dockerfile` to serve the React frontend and Express API from one origin. Set `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, and `FRONTEND_URL` in the hosting service. Use a separate demo PostgreSQL database and a Redis-compatible service. Configure `/health` as the HTTP health check.
+
 ### Backend
 
 ```bash

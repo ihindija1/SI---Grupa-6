@@ -3,7 +3,7 @@ FROM node:20-alpine AS deps
 WORKDIR /app
 RUN apk add --no-cache openssl
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm ci
 COPY prisma ./prisma
 RUN npx prisma generate
 
@@ -16,4 +16,4 @@ COPY --from=deps /app/prisma ./prisma
 COPY src ./src
 COPY package*.json ./
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma migrate deploy && node src/app.js"]
+CMD ["sh", "-c", "npx --no-install prisma migrate deploy && node src/app.js"]

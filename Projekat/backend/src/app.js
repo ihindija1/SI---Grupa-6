@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const http = require('http');
+const path = require('node:path');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 
@@ -69,9 +70,23 @@ app.use('/api/omiljeni-tim', omiljeniTimRoutes);
 app.use('/api/pdf', pdfRoutes);
 
 app.use('/api/notifikacije', notifikacijaRoutes);
-app.get('/', (req, res) => {
+app.get('/health', (req, res) => {
   res.send('API radi');
 });
+
+const frontendDir = process.env.SPORT_FRONTEND_DIR;
+if (frontendDir) {
+  const publicDir = path.resolve(frontendDir);
+  app.use(express.static(publicDir));
+  app.get(/^(?!\/(?:api|socket\.io)(?:\/|$)).*/, (req, res, next) => {
+    if (path.extname(req.path) || !req.accepts('html')) return next();
+    res.sendFile(path.join(publicDir, 'index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.send('API radi');
+  });
+}
 
 if (require.main === module) {
   const server = http.createServer(app);
