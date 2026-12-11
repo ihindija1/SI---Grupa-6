@@ -2,6 +2,12 @@
 
 A full-stack sports league and facility management platform developed by a student team for the Software Engineering course at the Faculty of Electrical Engineering, University of Sarajevo.
 
+## Portfolio demo
+
+[Open Sport.ba](https://sportba-portfolio.onrender.com)
+
+The public demo serves the React frontend and Express API from one Docker container on Render. It uses a separate Neon PostgreSQL database initialized by Prisma migrations and a Render Redis instance for background jobs. The deployment comes from the `portfolio-demo` branch. The first visit may take a moment while the free service starts.
+
 ## Production application
 
 https://sportmanager-frontend-production.up.railway.app/
