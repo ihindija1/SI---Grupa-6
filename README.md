@@ -6,29 +6,17 @@ A full-stack sports league and facility management platform developed by a stude
 
 [Open Sport.ba](https://sportba-portfolio.onrender.com)
 
-The public demo serves the React frontend and Express API from one Docker container on Render. It uses a separate Neon PostgreSQL database initialized by Prisma migrations and a Render Redis instance for background jobs. The deployment comes from the `portfolio-demo` branch. The first visit may take a moment while the free service starts.
+The demo includes a sample league, teams, fixtures, and results. Email and match predictions are unavailable in the public demo. The first visit may take a moment while the free service starts.
 
-## Production application
-
-https://sportmanager-frontend-production.up.railway.app/
-
-## Overview
-
-Sport.ba connects players, coaches, organizers, facility owners, and administrators in one role-based system. It supports the complete workflow from team registration and facility booking to fixtures, results, standings, statistics, notifications, and training sessions.
+Render runs the React frontend and Express API together in a Docker container from the `portfolio-demo` branch. The demo uses its own Neon PostgreSQL database and Render Redis instance. The [original team deployment on Railway](https://sportmanager-frontend-production.up.railway.app/) is no longer reachable.
 
 ## Key features
 
-- Registration, login, password recovery, and role-based authorization
-- Team creation, membership, applications, and favorite teams
-- League and competition management
-- Match scheduling, results, tables, and player/team statistics
-- Sports facility listings, available terms, bookings, and waiting lists
-- Individual and group training reservations
-- Real-time notifications with Socket.IO
-- PDF report generation
-- Background reservation processing with Bull/BullMQ and Redis
-- AI-assisted match prediction service
-- Administrative user and role management
+- Manage teams, leagues, fixtures, results, and standings.
+- Browse facilities, book time slots, and reserve individual or group training.
+- Receive real-time notifications and export PDF reports.
+- Manage users and permissions for the different roles.
+- Request match predictions through a separate FastAPI service.
 
 ## Tech stack
 
@@ -87,9 +75,10 @@ cd Projekat
 
 ```bash
 cp backend/.env.example backend/.env
+cp ai-service/.env.example ai-service/.env
 ```
 
-Configure `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_URL`, and optional email settings. Create the AI service environment file if required by that service.
+Set `DATABASE_URL` in both files to point to the Compose database service (`db`). Set `JWT_SECRET` and `FRONTEND_URL` in the backend file. Email configuration is optional.
 
 3. Start the stack:
 
@@ -142,20 +131,6 @@ cd Projekat/frontend
 npm test
 ```
 
-The repository also contains sprint-level proof of testing, test strategy, release notes, known issues, and the final user manual.
-
-## Engineering process
-
-The project was developed across eleven documented sprints. The repository includes the product backlog, user stories, architecture decisions, risk register, API documentation, sprint goals and retrospectives, testing evidence, deployment procedures, and release documentation.
-
-## What this project demonstrates
-
-- Building a multi-role full-stack application in a team environment
-- Designing a large relational domain with Prisma and PostgreSQL
-- Implementing authentication, real-time events, queues, and scheduled work
-- Testing frontend and backend behavior
-- Working through a complete iterative software engineering process
-
 ## Team
 
-Developed by Group 6 for the Software Engineering course. This repository is a fork retained as part of Ilma Hindija's academic portfolio.
+Developed by Group 6 for the Software Engineering course. The sprint folders document the team's decisions, testing, and releases.
